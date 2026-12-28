@@ -31,7 +31,7 @@ final class MushroomMTKView: MTKView, UIGestureRecognizerDelegate {
         configureGestures()
     }
 
-    required init?(coder: NSCoder) {
+    required init(coder: NSCoder) {
         super.init(coder: coder)
         configureGestures()
     }
