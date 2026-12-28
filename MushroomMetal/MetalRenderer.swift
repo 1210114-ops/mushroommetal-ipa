@@ -104,7 +104,7 @@ final class MetalRenderer: NSObject, ObservableObject, MTKViewDelegate {
         view.colorPixelFormat = .bgra8Unorm
         view.framebufferOnly = true
         view.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
-        view.preferredFramesPerSecond = min(60, view.maximumFramesPerSecond)
+        view.preferredFramesPerSecond = 60
         view.enableSetNeedsDisplay = false
         view.isPaused = false
         view.autoResizeDrawable = false
@@ -421,7 +421,6 @@ extension MetalRenderer {
 
     private static func gpuFamilyName(for device: MTLDevice) -> String? {
         let families: [(String, MTLGPUFamily)] = [
-            ("Apple 11", .apple11),
             ("Apple 10", .apple10),
             ("Apple 9", .apple9),
             ("Apple 8", .apple8),
